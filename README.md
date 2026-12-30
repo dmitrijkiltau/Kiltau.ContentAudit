@@ -25,6 +25,10 @@ Each check runs per page and language, on the online sites. Hidden and deleted c
 - An ignored alternative text is reported again once the image is replaced, not after cropping it. Ignoring also covers decorative images.
 - A language without its own variant of a page does not list it, even if a fallback shows it there.
 
+## Open in editor
+
+The button in a row opens the page. A finding on a content block has its own button, which also selects the block and scrolls to it. The Neos UI cannot do that by itself, so the package adds a small plugin ([Plugin.js](Resources/Private/Scripts/Plugin.js)). If the block is not in your workspace, only the page opens.
+
 ## Owner and review interval
 
 Both are set per page in the module and apply to all languages. They are stored in a table of the module, so setting them changes no content. An empty field takes the value of the nearest page above. The owner filter offers *My pages* and every other owner.

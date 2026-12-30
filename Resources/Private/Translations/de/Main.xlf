@@ -112,6 +112,11 @@
         <target>Im Editor öffnen</target>
       </trans-unit>
 
+      <trans-unit id="issue.open" xml:space="preserve">
+        <source>Open this block in the editor</source>
+        <target>Diesen Block im Editor öffnen</target>
+      </trans-unit>
+
       <trans-unit id="details.lastChange" xml:space="preserve">
         <source>Last change</source>
         <target>Letzte Änderung</target>

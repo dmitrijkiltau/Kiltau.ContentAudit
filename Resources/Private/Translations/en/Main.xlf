@@ -90,6 +90,10 @@
         <source>Open in editor</source>
       </trans-unit>
 
+      <trans-unit id="issue.open" xml:space="preserve">
+        <source>Open this block in the editor</source>
+      </trans-unit>
+
       <trans-unit id="details.lastChange" xml:space="preserve">
         <source>Last change</source>
       </trans-unit>

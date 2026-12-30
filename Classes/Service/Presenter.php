@@ -85,12 +85,7 @@ class Presenter
             'icon' => $this->icon($contentRepository, $page->document),
             'language' => null,
             'counts' => $counts,
-            'nodeAddress' => NodeAddress::create(
-                $contentRepository->id,
-                WorkspaceName::forLive(),
-                $page->dimension,
-                $page->document->aggregateId,
-            )->toJson(),
+            'nodeAddress' => $this->nodeAddress($contentRepository, $page),
             'detailsArguments' => ['document' => $documentId, 'dimension' => $page->dimension->hash],
         ];
     }
@@ -161,6 +156,11 @@ class Presenter
             // the icon stands for the page itself
             'typeLabel' => $isPage || $typeLabel === $label ? '' : $typeLabel,
             'property' => $issue->property === null ? '' : $this->labels->property($nodeType, $issue->property),
+            // a finding of the page itself is covered by the button in its row
+            'editorArguments' => $isPage ? null : [
+                'node' => $this->nodeAddress($contentRepository, $page),
+                'block' => $issue->node->aggregateId->value,
+            ],
             'ignoreArguments' => !$issue->isEditable ? null : [
                 'document' => $page->document->aggregateId->value,
                 'dimension' => $page->dimension->hash,
@@ -169,6 +169,19 @@ class Presenter
                 'cause' => $issue->causeHash,
             ],
         ];
+    }
+
+    /**
+     * The editor can only be opened on a page
+     */
+    private function nodeAddress(ContentRepository $contentRepository, PageReport $page): string
+    {
+        return NodeAddress::create(
+            $contentRepository->id,
+            WorkspaceName::forLive(),
+            $page->dimension,
+            $page->document->aggregateId,
+        )->toJson();
     }
 
     private static function date(?\DateTimeImmutable $date): ?string

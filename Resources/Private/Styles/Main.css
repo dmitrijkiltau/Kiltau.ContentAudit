@@ -252,7 +252,7 @@
   }
 
   td:last-child {
-    width: 120px;
+    width: 160px;
   }
 
   th > .fas {
@@ -280,8 +280,13 @@
     white-space: nowrap;
   }
 
-  td .neos-button > .fas {
+  td button.neos-button > .fas {
     margin-right: var(--spacing-Quarter);
+  }
+
+  .audit-findings__action a {
+    margin-right: var(--spacing-Quarter);
+    color: white;
   }
 }
 

@@ -19,6 +19,13 @@ Neos:
                 Module: 'resource://Neos.Workspace.Ui/Public/Styles/Module.css'
                 ContentAudit: 'resource://Kiltau.ContentAudit/Public/Styles/Main.css'
 
+    # selects the block of a finding when the page editor is opened from the module
+    Ui:
+      resources:
+        javascript:
+          'Kiltau.ContentAudit:OpenBlock':
+            resource: 'resource://Kiltau.ContentAudit/Public/Scripts/Plugin.js'
+
     # the menu of the user interface translates the module label itself
     userInterface:
       translation:

@@ -4,7 +4,21 @@
 prototype(Kiltau.ContentAudit:Component.Finding) < prototype(Neos.Fusion:Component) {
   issue = null
 
-  @private.i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
+  @private {
+    i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
+    editorUri = Neos.Fusion:ActionUri {
+      @if.isBlock = ${props.issue.editorArguments != null}
+      request = ${request.mainRequest}
+      package = 'Neos.Neos.Ui'
+      controller = 'Backend'
+      action = 'index'
+      arguments.node = ${props.issue.editorArguments.node}
+      // read by the plugin of this package
+      additionalParams.contentAuditBlock = ${props.issue.editorArguments.block}
+    }
+    // not through i18n above, its calls share one object
+    openBlock = ${I18n.translate('issue.open', null, [], 'Main', 'Kiltau.ContentAudit')}
+  }
 
   renderer = afx`
     <tr>
@@ -18,6 +32,9 @@ prototype(Kiltau.ContentAudit:Component.Finding) < prototype(Neos.Fusion:Compone
         <span @if={props.issue.property} class="audit-subtle">{String.htmlSpecialChars(props.issue.property)}</span>
       </td>
       <td class="audit-findings__action">
+        <a @if={private.editorUri} class="neos-button" href={private.editorUri} target="_blank" title={private.openBlock} aria-label={private.openBlock}>
+          <Neos.Workspace.Ui:Component.Icon icon="external-link-alt"/>
+        </a>
         <Kiltau.ContentAudit:Component.ActionButton
           @if={props.issue.ignoreArguments}
           action="ignore"
