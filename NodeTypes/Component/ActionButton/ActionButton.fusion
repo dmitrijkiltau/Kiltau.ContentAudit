@@ -1,0 +1,35 @@
+##
+# Posts a decision and reloads the details of the page
+#
+prototype(Kiltau.ContentAudit:Component.ActionButton) < prototype(Neos.Fusion:Component) {
+  action = ''
+  icon = ''
+  label = ''
+  title = ''
+  /// asked before, NULL to post without asking
+  question = null
+  arguments = null
+
+  @private {
+    uri = Neos.Fusion:ActionUri {
+      action = ${props.action}
+      format = 'htmx'
+      arguments = ${props.arguments}
+    }
+    csrfHeaders = ${Json.stringify({'X-Flow-Csrftoken': Security.csrfToken()})}
+  }
+
+  renderer = afx`
+    <Neos.Workspace.Ui:Component.Button
+      label={props.label}
+      icon={props.icon}
+      attributes.title={props.title}
+      attributes.hx-post={private.uri}
+      attributes.hx-headers={private.csrfHeaders}
+      attributes.hx-confirm={props.question}
+      attributes.hx-target="closest .audit-details"
+      attributes.hx-swap="innerHTML"
+      attributes.hx-disabled-elt="this"
+    />
+  `
+}

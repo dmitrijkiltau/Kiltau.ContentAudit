@@ -1,0 +1,59 @@
+##
+# State, findings and settings of one page
+#
+prototype(Kiltau.ContentAudit:Component.Details) < prototype(Neos.Fusion:Component) {
+  details = null
+
+  @private {
+    i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
+    inherited = ${' (' + I18n.translate('details.inherited', null, [], 'Main', 'Kiltau.ContentAudit') + ')'}
+    never = ${I18n.translate('details.never', null, [], 'Main', 'Kiltau.ContentAudit')}
+  }
+
+  renderer = afx`
+    <dl class="audit-facts">
+      <div>
+        <dt>{private.i18n.id('details.lastChange').translate()}</dt>
+        <dd>{props.details.lastChange || '–'}</dd>
+      </div>
+      <div>
+        <dt>{private.i18n.id('details.lastReview').translate()}</dt>
+        <dd>{props.details.lastReview ? String.htmlSpecialChars(props.details.lastReview + ', ' + props.details.reviewer) : private.never}</dd>
+      </div>
+      <div>
+        <dt>{private.i18n.id('details.owner').translate()}</dt>
+        <dd>
+          {props.details.owner ? String.htmlSpecialChars(props.details.owner) : private.i18n.id('details.nobody').translate()}
+          {props.details.owner && props.details.isOwnerInherited ? private.inherited : ''}
+        </dd>
+      </div>
+      <div>
+        <dt>{private.i18n.id('details.interval').translate()}</dt>
+        <dd>
+          {props.details.interval == 0 ? private.never : private.i18n.id(props.details.interval == 1 ? 'details.month' : 'details.months').arguments([props.details.interval]).translate()}
+          {props.details.isIntervalInherited ? private.inherited : ''}
+        </dd>
+      </div>
+    </dl>
+    <p @if={props.details.isReviewDue} class="audit-status audit-status--reviewDue">
+      {private.i18n.id('details.reviewDue').translate()}
+    </p>
+    <table @if={Array.length(props.details.issues) > 0} class="audit-findings">
+      <tbody>
+        <Neos.Fusion:Loop items={props.details.issues} itemName="issue">
+          <Kiltau.ContentAudit:Component.Finding issue={issue}/>
+        </Neos.Fusion:Loop>
+      </tbody>
+    </table>
+    <div @if={props.details.reviewArguments} class="audit-more">
+      <Kiltau.ContentAudit:Component.ActionButton
+        action="review"
+        icon="check"
+        label={private.i18n.id('action.review').translate()}
+        title={private.i18n.id('action.reviewTitle').translate()}
+        arguments={props.details.reviewArguments}
+      />
+    </div>
+    <Kiltau.ContentAudit:Component.SettingsForm @if={props.details.form} form={props.details.form}/>
+  `
+}

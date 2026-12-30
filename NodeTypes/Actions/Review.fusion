@@ -1,0 +1,5 @@
+Kiltau.ContentAudit.ContentAuditController.review = Neos.Fusion:Component {
+  renderer = afx`
+    <Kiltau.ContentAudit:Component.Result result={result} details={details} page={page}/>
+  `
+}

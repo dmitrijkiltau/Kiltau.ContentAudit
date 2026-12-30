@@ -1,0 +1,9 @@
+Neos:
+  Flow:
+    persistence:
+      doctrine:
+        migrations:
+          # the tables have no entities, doctrine:migrationgenerate would want to drop them
+          ignoredTables:
+            'kiltau_contentaudit_decision': true
+            'kiltau_contentaudit_page': true

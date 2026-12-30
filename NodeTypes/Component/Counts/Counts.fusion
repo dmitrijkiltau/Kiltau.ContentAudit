@@ -1,0 +1,23 @@
+##
+# What a page is lacking, in words
+#
+prototype(Kiltau.ContentAudit:Component.Counts) < prototype(Neos.Fusion:Component) {
+  page = null
+  /// replaces the counts of the row htmx is not looking at
+  isOutOfBand = false
+
+  @private.i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
+
+  renderer = afx`
+    <span id={'audit-counts-' + props.page.id} class="audit-counts" hx-swap-oob={props.isOutOfBand ? 'true' : null}>
+      <Neos.Fusion:Loop items={props.page.counts} itemName="count">
+        <span class={'audit-status audit-status--' + count.finding}>
+          {private.i18n.id('count.' + count.finding).arguments([count.count]).translate()}
+        </span>
+      </Neos.Fusion:Loop>
+      <span @if={Array.length(props.page.counts) == 0} class="audit-status audit-status--none">
+        {private.i18n.id('count.none').translate()}
+      </span>
+    </span>
+  `
+}

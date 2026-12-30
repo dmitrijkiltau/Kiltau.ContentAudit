@@ -1,0 +1,27 @@
+Neos:
+  Neos:
+    modules:
+      management:
+        submodules:
+          contentAudit:
+            label: 'Kiltau.ContentAudit:Main:module.label'
+            description: 'Kiltau.ContentAudit:Main:module.description'
+            controller: 'Kiltau\ContentAudit\Controller\ContentAuditController'
+            icon: 'fas fa-clipboard-check'
+            mainStylesheet: 'Lite'
+            additionalResources:
+              # htmx, its error messages and the shared module styles come with the workspace module
+              javaScripts:
+                HtmxLibrary: 'resource://Neos.Workspace.Ui/Public/Scripts/htmx.min.js'
+                Module: 'resource://Neos.Workspace.Ui/Public/Scripts/Module.js'
+                ContentAudit: 'resource://Kiltau.ContentAudit/Public/Scripts/Main.js'
+              styleSheets:
+                Module: 'resource://Neos.Workspace.Ui/Public/Styles/Module.css'
+                ContentAudit: 'resource://Kiltau.ContentAudit/Public/Styles/Main.css'
+
+    # the menu of the user interface translates the module label itself
+    userInterface:
+      translation:
+        autoInclude:
+          Kiltau.ContentAudit:
+            - Main

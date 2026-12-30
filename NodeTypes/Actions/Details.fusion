@@ -1,0 +1,8 @@
+##
+# Loaded into the row of a page
+#
+Kiltau.ContentAudit.ContentAuditController.details = Neos.Fusion:Component {
+  renderer = afx`
+    <Kiltau.ContentAudit:Component.Details details={details}/>
+  `
+}

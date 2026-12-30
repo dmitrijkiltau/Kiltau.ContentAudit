@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff xmlns="urn:oasis:names:tc:xliff:document:1.2" version="1.2">
+  <file original="" product-name="Kiltau.ContentAudit" source-language="en" datatype="plaintext">
+    <body>
+      <trans-unit id="module.label" xml:space="preserve">
+        <source>Content audit</source>
+      </trans-unit>
+
+      <trans-unit id="module.description" xml:space="preserve">
+        <source>Lists pages due for a review and content without meta descriptions or alternative texts</source>
+      </trans-unit>
+
+      <trans-unit id="filter.label" xml:space="preserve">
+        <source>Filter</source>
+      </trans-unit>
+
+      <trans-unit id="filter.finding" xml:space="preserve">
+        <source>Finding</source>
+      </trans-unit>
+
+      <trans-unit id="filter.finding.open" xml:space="preserve">
+        <source>Open findings</source>
+      </trans-unit>
+
+      <trans-unit id="filter.finding.all" xml:space="preserve">
+        <source>All pages</source>
+      </trans-unit>
+
+      <trans-unit id="filter.language" xml:space="preserve">
+        <source>Language</source>
+      </trans-unit>
+
+      <trans-unit id="filter.language.all" xml:space="preserve">
+        <source>All</source>
+      </trans-unit>
+
+      <trans-unit id="filter.owner" xml:space="preserve">
+        <source>Owner</source>
+      </trans-unit>
+
+      <trans-unit id="filter.owner.all" xml:space="preserve">
+        <source>All</source>
+      </trans-unit>
+
+      <trans-unit id="filter.owner.mine" xml:space="preserve">
+        <source>My pages</source>
+      </trans-unit>
+
+      <trans-unit id="finding.reviewDue" xml:space="preserve">
+        <source>Review due</source>
+      </trans-unit>
+
+      <trans-unit id="finding.missingMetaDescription" xml:space="preserve">
+        <source>Missing meta description</source>
+      </trans-unit>
+
+      <trans-unit id="finding.missingAlternativeText" xml:space="preserve">
+        <source>Missing alternative text</source>
+      </trans-unit>
+
+      <trans-unit id="count.reviewDue" xml:space="preserve">
+        <source>Review due</source>
+      </trans-unit>
+
+      <trans-unit id="count.missingMetaDescription" xml:space="preserve">
+        <source>No meta description</source>
+      </trans-unit>
+
+      <trans-unit id="count.missingAlternativeText" xml:space="preserve">
+        <source>{0} without alternative text</source>
+      </trans-unit>
+
+      <trans-unit id="count.none" xml:space="preserve">
+        <source>Nothing open</source>
+      </trans-unit>
+
+      <trans-unit id="list.empty" xml:space="preserve">
+        <source>Nothing needs attention.</source>
+      </trans-unit>
+
+      <trans-unit id="list.emptyFiltered" xml:space="preserve">
+        <source>No pages match the filter.</source>
+      </trans-unit>
+
+      <trans-unit id="list.toggle" xml:space="preserve">
+        <source>Show or hide details</source>
+      </trans-unit>
+
+      <trans-unit id="page.open" xml:space="preserve">
+        <source>Open in editor</source>
+      </trans-unit>
+
+      <trans-unit id="details.lastChange" xml:space="preserve">
+        <source>Last change</source>
+      </trans-unit>
+
+      <trans-unit id="details.lastReview" xml:space="preserve">
+        <source>Last review</source>
+      </trans-unit>
+
+      <trans-unit id="details.owner" xml:space="preserve">
+        <source>Owner</source>
+      </trans-unit>
+
+      <trans-unit id="details.nobody" xml:space="preserve">
+        <source>Nobody</source>
+      </trans-unit>
+
+      <trans-unit id="details.interval" xml:space="preserve">
+        <source>Review interval</source>
+      </trans-unit>
+
+      <trans-unit id="details.month" xml:space="preserve">
+        <source>1 month</source>
+      </trans-unit>
+
+      <trans-unit id="details.months" xml:space="preserve">
+        <source>{0} months</source>
+      </trans-unit>
+
+      <trans-unit id="details.never" xml:space="preserve">
+        <source>Never</source>
+      </trans-unit>
+
+      <trans-unit id="details.inherited" xml:space="preserve">
+        <source>inherited</source>
+      </trans-unit>
+
+      <trans-unit id="details.reviewDue" xml:space="preserve">
+        <source>This page is due for a review.</source>
+      </trans-unit>
+
+      <trans-unit id="action.review" xml:space="preserve">
+        <source>Mark as reviewed</source>
+      </trans-unit>
+
+      <trans-unit id="action.reviewTitle" xml:space="preserve">
+        <source>The content of this page is still correct in this language</source>
+      </trans-unit>
+
+      <trans-unit id="action.ignore" xml:space="preserve">
+        <source>Ignore</source>
+      </trans-unit>
+
+      <trans-unit id="action.ignoreTitle" xml:space="preserve">
+        <source>Don’t report this again</source>
+      </trans-unit>
+
+      <trans-unit id="action.ignoreQuestion" xml:space="preserve">
+        <source>Ignore this finding? This cannot be undone here.</source>
+      </trans-unit>
+
+      <trans-unit id="settings.interval" xml:space="preserve">
+        <source>Review interval in months (0 = never)</source>
+      </trans-unit>
+
+      <trans-unit id="settings.inherit" xml:space="preserve">
+        <source>Inherit ({0})</source>
+      </trans-unit>
+
+      <trans-unit id="settings.save" xml:space="preserve">
+        <source>Save</source>
+      </trans-unit>
+
+      <trans-unit id="result.reviewed" xml:space="preserve">
+        <source>Marked as reviewed.</source>
+      </trans-unit>
+
+      <trans-unit id="result.ignored" xml:space="preserve">
+        <source>The finding is ignored.</source>
+      </trans-unit>
+
+      <trans-unit id="result.changed" xml:space="preserve">
+        <source>The content has changed in the meantime, nothing was saved.</source>
+      </trans-unit>
+
+      <trans-unit id="result.denied" xml:space="preserve">
+        <source>You may not edit this content.</source>
+      </trans-unit>
+
+      <trans-unit id="user.unknown" xml:space="preserve">
+        <source>Unknown user</source>
+      </trans-unit>
+    </body>
+  </file>
+</xliff>

@@ -1,0 +1,31 @@
+{
+    "name": "kiltau/content-audit",
+    "type": "neos-package",
+    "description": "Backend module that lists pages due for a review and content without meta descriptions or alternative texts",
+    "authors": [
+        {
+            "name": "Dmitrij Kiltau",
+            "email": "dmitrij@kiltau.com"
+        }
+    ],
+    "license": "MIT",
+    "require": {
+        "neos/neos": "^9.2",
+        "neos/workspace-ui": "^9.2"
+    },
+    "autoload": {
+        "psr-4": {
+            "Kiltau\\ContentAudit\\": "Classes/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Kiltau\\ContentAudit\\Tests\\": "Tests/"
+        }
+    },
+    "extra": {
+        "neos": {
+            "package-key": "Kiltau.ContentAudit"
+        }
+    }
+}

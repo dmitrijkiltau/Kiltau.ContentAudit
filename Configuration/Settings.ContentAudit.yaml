@@ -1,0 +1,7 @@
+Kiltau:
+  ContentAudit:
+    # months after which a page without a change or a review is due, 0 for never
+    defaultReviewIntervalMonths: 12
+    # image property: property with its alternative text
+    alternativeTexts:
+      image: alternativeText

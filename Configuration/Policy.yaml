@@ -1,0 +1,11 @@
+privilegeTargets:
+  'Neos\Neos\Security\Authorization\Privilege\ModulePrivilege':
+    'Kiltau.ContentAudit:Backend.Module.Management.ContentAudit':
+      label: General access to the content audit module
+      matcher: 'management/contentAudit'
+
+roles:
+  'Neos.Neos:AbstractEditor':
+    privileges:
+      - privilegeTarget: 'Kiltau.ContentAudit:Backend.Module.Management.ContentAudit'
+        permission: GRANT

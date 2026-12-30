@@ -1,0 +1,12 @@
+##
+# A page without findings of its own, named so that the pages below it have their place in the tree
+#
+prototype(Kiltau.ContentAudit:Component.ContextPage) < prototype(Neos.Fusion:Component) {
+  page = null
+
+  renderer = afx`
+    <li class="audit-page audit-page--context" style={'--depth: ' + props.page.depth}>
+      <Kiltau.ContentAudit:Component.PageTitle page={props.page}/>
+    </li>
+  `
+}

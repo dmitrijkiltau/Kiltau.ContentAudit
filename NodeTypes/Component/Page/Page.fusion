@@ -1,0 +1,48 @@
+##
+# A page in the tree, its details are loaded when it is opened
+#
+prototype(Kiltau.ContentAudit:Component.Page) < prototype(Neos.Fusion:Component) {
+  page = null
+
+  @private {
+    i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
+    detailsId = ${'audit-details-' + props.page.id}
+    detailsUri = Neos.Fusion:ActionUri {
+      action = 'details'
+      format = 'htmx'
+      arguments = ${props.page.detailsArguments}
+    }
+    backendUri = Neos.Fusion:ActionUri {
+      request = ${request.mainRequest}
+      package = 'Neos.Neos.Ui'
+      controller = 'Backend'
+      action = 'index'
+      arguments.node = ${props.page.nodeAddress}
+    }
+  }
+
+  renderer = afx`
+    <li class="audit-page" style={'--depth: ' + props.page.depth}>
+      <div class="audit-page__head">
+        <button
+          type="button"
+          class="audit-toggle"
+          title={private.i18n.id('list.toggle').translate()}
+          aria-expanded="false"
+          aria-controls={private.detailsId}
+          hx-get={private.detailsUri}
+          hx-target={'#' + private.detailsId}
+          hx-trigger="click once"
+        >
+          <Kiltau.ContentAudit:Component.PageTitle page={props.page}/>
+          <Kiltau.ContentAudit:Component.Counts page={props.page}/>
+          <Neos.Workspace.Ui:Component.Icon icon="chevron-down"/>
+        </button>
+        <a class="neos-button" href={private.backendUri} target="_blank" title={private.i18n.id('page.open').translate()} aria-label={private.i18n.id('page.open').translate()}>
+          <Neos.Workspace.Ui:Component.Icon icon="external-link-alt"/>
+        </a>
+      </div>
+      <div id={private.detailsId} class="audit-details" hidden={true}></div>
+    </li>
+  `
+}

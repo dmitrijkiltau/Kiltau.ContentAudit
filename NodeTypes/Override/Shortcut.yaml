@@ -1,0 +1,5 @@
+# A shortcut has no content of its own
+'Neos.Neos:Shortcut':
+  options:
+    contentAudit:
+      enabled: false

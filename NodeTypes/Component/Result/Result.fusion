@@ -1,0 +1,19 @@
+##
+# Replaces the details of the page, and the counts in its row
+#
+prototype(Kiltau.ContentAudit:Component.Result) < prototype(Neos.Fusion:Component) {
+  /// reviewed, ignored, changed or denied
+  result = ''
+  details = null
+  page = null
+
+  @private.i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
+
+  renderer = afx`
+    <p class={'audit-result audit-result--' + props.result} role="status">
+      {private.i18n.id('result.' + props.result).translate()}
+    </p>
+    <Kiltau.ContentAudit:Component.Details details={props.details}/>
+    <Kiltau.ContentAudit:Component.Counts page={props.page} isOutOfBand={true}/>
+  `
+}

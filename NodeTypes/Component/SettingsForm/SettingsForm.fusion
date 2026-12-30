@@ -1,0 +1,47 @@
+##
+# Owner and review interval of a page, empty fields inherit
+#
+prototype(Kiltau.ContentAudit:Component.SettingsForm) < prototype(Neos.Fusion:Component) {
+  form = null
+
+  @private {
+    i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
+    uri = Neos.Fusion:ActionUri {
+      action = 'settings'
+      format = 'htmx'
+      arguments = ${props.form.arguments}
+    }
+    csrfHeaders = ${Json.stringify({'X-Flow-Csrftoken': Security.csrfToken()})}
+    // not through i18n above: its calls share one object, so nesting them would replace the outer label
+    nobody = ${I18n.translate('details.nobody', null, [], 'Main', 'Kiltau.ContentAudit')}
+  }
+
+  renderer = afx`
+    <form class="audit-settings" hx-post={private.uri} hx-headers={private.csrfHeaders} hx-swap="none">
+      <label>
+        <span>{private.i18n.id('details.owner').translate()}</span>
+        <select name="moduleArguments[owner]">
+          <option value="" selected={props.form.owner == ''}>
+            {String.htmlSpecialChars(private.i18n.id('settings.inherit').arguments([props.form.inheritedOwner || private.nobody]).translate())}
+          </option>
+          <Neos.Fusion:Loop items={props.form.users} itemKey="userId" itemName="name">
+            <option value={userId} selected={props.form.owner == userId}>{String.htmlSpecialChars(name)}</option>
+          </Neos.Fusion:Loop>
+        </select>
+      </label>
+      <label>
+        <span>{private.i18n.id('settings.interval').translate()}</span>
+        <input
+          type="number"
+          name="moduleArguments[interval]"
+          value={props.form.interval}
+          min="0"
+          max="1200"
+          step="1"
+          placeholder={private.i18n.id('settings.inherit').arguments([props.form.inheritedInterval]).translate()}
+        />
+      </label>
+      <button type="submit" class="neos-button">{private.i18n.id('settings.save').translate()}</button>
+    </form>
+  `
+}

@@ -1,0 +1,33 @@
+##
+# A meta description or an alternative text that is missing
+#
+prototype(Kiltau.ContentAudit:Component.Finding) < prototype(Neos.Fusion:Component) {
+  issue = null
+
+  @private.i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
+
+  renderer = afx`
+    <tr>
+      <th scope="row">
+        <Neos.Workspace.Ui:Component.Icon icon={props.issue.icon}/>
+        <span>{String.htmlSpecialChars(props.issue.label)}</span>
+        <span @if={props.issue.typeLabel} class="audit-subtle">{String.htmlSpecialChars(props.issue.typeLabel)}</span>
+      </th>
+      <td class={'audit-status audit-status--' + props.issue.finding}>
+        {private.i18n.id('finding.' + props.issue.finding).translate()}
+        <span @if={props.issue.property} class="audit-subtle">{String.htmlSpecialChars(props.issue.property)}</span>
+      </td>
+      <td class="audit-findings__action">
+        <Kiltau.ContentAudit:Component.ActionButton
+          @if={props.issue.ignoreArguments}
+          action="ignore"
+          icon="eye-slash"
+          label={private.i18n.id('action.ignore').translate()}
+          title={private.i18n.id('action.ignoreTitle').translate()}
+          question={private.i18n.id('action.ignoreQuestion').translate()}
+          arguments={props.issue.ignoreArguments}
+        />
+      </td>
+    </tr>
+  `
+}
