@@ -10,13 +10,11 @@ Neos:
             icon: 'fas fa-clipboard-check'
             mainStylesheet: 'Lite'
             additionalResources:
-              # htmx, its error messages and the shared module styles come with the workspace module
+              # htmx and the styles of the module frame come with Kiltau.ModuleUi
               javaScripts:
-                HtmxLibrary: 'resource://Neos.Workspace.Ui/Public/Scripts/htmx.min.js'
-                Module: 'resource://Neos.Workspace.Ui/Public/Scripts/Module.js'
-                ContentAudit: 'resource://Kiltau.ContentAudit/Public/Scripts/Main.js'
+                ModuleUi: 'resource://Kiltau.ModuleUi/Public/Scripts/Main.js'
               styleSheets:
-                Module: 'resource://Neos.Workspace.Ui/Public/Styles/Module.css'
+                ModuleUi: 'resource://Kiltau.ModuleUi/Public/Styles/Main.css'
                 ContentAudit: 'resource://Kiltau.ContentAudit/Public/Styles/Main.css'
 
     # selects the block of a finding when the page editor is opened from the module

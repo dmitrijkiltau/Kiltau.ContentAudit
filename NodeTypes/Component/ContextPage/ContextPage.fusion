@@ -5,8 +5,8 @@ prototype(Kiltau.ContentAudit:Component.ContextPage) < prototype(Neos.Fusion:Com
   page = null
 
   renderer = afx`
-    <li class="audit-page audit-page--context" style={'--depth: ' + props.page.depth}>
+    <Kiltau.ModuleUi:Component.Row depth={props.page.depth} isContext={true}>
       <Kiltau.ContentAudit:Component.PageTitle page={props.page}/>
-    </li>
+    </Kiltau.ModuleUi:Component.Row>
   `
 }

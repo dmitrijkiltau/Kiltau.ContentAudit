@@ -23,18 +23,24 @@ prototype(Kiltau.ContentAudit:Component.Finding) < prototype(Neos.Fusion:Compone
   renderer = afx`
     <tr>
       <th scope="row">
-        <Neos.Workspace.Ui:Component.Icon icon={props.issue.icon}/>
+        <Kiltau.ModuleUi:Component.Icon icon={props.issue.icon}/>
         <span>{String.htmlSpecialChars(props.issue.label)}</span>
-        <span @if={props.issue.typeLabel} class="audit-subtle">{String.htmlSpecialChars(props.issue.typeLabel)}</span>
+        <span @if={props.issue.typeLabel} class="ui-subtle">{String.htmlSpecialChars(props.issue.typeLabel)}</span>
       </th>
-      <td class={'audit-status audit-status--' + props.issue.finding}>
-        {private.i18n.id('finding.' + props.issue.finding).translate()}
-        <span @if={props.issue.property} class="audit-subtle">{String.htmlSpecialChars(props.issue.property)}</span>
+      <td>
+        <Kiltau.ModuleUi:Component.Message text={private.i18n.id('finding.' + props.issue.finding).translate()} tone="danger"/>
+        <span @if={props.issue.property} class="ui-subtle">{String.htmlSpecialChars(props.issue.property)}</span>
       </td>
-      <td class="audit-findings__action">
-        <a @if={private.editorUri} class="neos-button" href={private.editorUri} target="_blank" title={private.openBlock} aria-label={private.openBlock}>
-          <Neos.Workspace.Ui:Component.Icon icon="external-link-alt"/>
-        </a>
+      <td class="ui-table__actions">
+        <Kiltau.ModuleUi:Component.Button
+          @if={private.editorUri}
+          href={private.editorUri}
+          label={private.openBlock}
+          icon="external-link-alt"
+          isSmall={true}
+          isIconOnly={true}
+          attributes.target="_blank"
+        />
         <Kiltau.ContentAudit:Component.ActionButton
           @if={props.issue.ignoreArguments}
           action="ignore"
@@ -42,6 +48,7 @@ prototype(Kiltau.ContentAudit:Component.Finding) < prototype(Neos.Fusion:Compone
           label={private.i18n.id('action.ignore').translate()}
           title={private.i18n.id('action.ignoreTitle').translate()}
           question={private.i18n.id('action.ignoreQuestion').translate()}
+          isSmall={true}
           arguments={props.issue.ignoreArguments}
         />
       </td>

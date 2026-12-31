@@ -11,13 +11,12 @@ prototype(Kiltau.ContentAudit:Component.SettingsForm) < prototype(Neos.Fusion:Co
       format = 'htmx'
       arguments = ${props.form.arguments}
     }
-    csrfHeaders = ${Json.stringify({'X-Flow-Csrftoken': Security.csrfToken()})}
     // not through i18n above: its calls share one object, so nesting them would replace the outer label
     nobody = ${I18n.translate('details.nobody', null, [], 'Main', 'Kiltau.ContentAudit')}
   }
 
   renderer = afx`
-    <form class="audit-settings" hx-post={private.uri} hx-headers={private.csrfHeaders} hx-swap="none">
+    <form class="ui-fields audit-settings" hx-post={private.uri} hx-swap="none">
       <label>
         <span>{private.i18n.id('details.owner').translate()}</span>
         <select name="moduleArguments[owner]">
@@ -41,7 +40,7 @@ prototype(Kiltau.ContentAudit:Component.SettingsForm) < prototype(Neos.Fusion:Co
           placeholder={private.i18n.id('settings.inherit').arguments([props.form.inheritedInterval]).translate()}
         />
       </label>
-      <button type="submit" class="neos-button">{private.i18n.id('settings.save').translate()}</button>
+      <Kiltau.ModuleUi:Component.Button type="submit" label={private.i18n.id('settings.save').translate()}/>
     </form>
   `
 }

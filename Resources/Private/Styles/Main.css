@@ -1,213 +1,4 @@
-/* Extends the styles of the workspace module, using the custom properties of the Neos backend */
-
-.audit-subtle {
-  color: var(--textSubtleLight);
-}
-
-.audit-layout {
-  display: grid;
-  /* the sidebar is as wide as the one of the media module */
-  grid-template-columns: 240px minmax(0, 1fr);
-  gap: calc(2 * var(--spacing-Full));
-  max-width: 1400px;
-}
-
-.neos.neos-module .audit-sidebar-toggle {
-  display: none;
-}
-
-.audit-sidebar {
-  position: sticky;
-  /* below the top bar of the backend */
-  top: calc(var(--unit) + var(--spacing-Full));
-  align-self: start;
-}
-
-.neos.neos-module .audit-filter {
-  margin: 0;
-}
-
-.neos.neos-module .audit-facet {
-  /* fieldsets don't shrink below their content */
-  min-width: 0;
-  margin: 0 0 calc(var(--spacing-Full) + var(--spacing-Half));
-  padding: 0;
-  border: 0;
-
-  legend {
-    width: auto;
-    margin: 0 0 var(--spacing-Half);
-    padding: 0 0 0 calc(3px + var(--spacing-Half));
-    border: 0;
-    color: var(--textSubtleLight);
-    font-size: 12px;
-    line-height: 20px;
-    text-transform: uppercase;
-  }
-
-  ul {
-    margin: 0;
-    list-style: none;
-  }
-
-  li,
-  label {
-    position: relative;
-    margin: 0;
-  }
-
-  input[type="radio"] {
-    position: absolute;
-    margin: 0;
-    opacity: 0;
-  }
-
-  .audit-choice {
-    display: flex;
-    justify-content: space-between;
-    gap: var(--spacing-Half);
-    padding: var(--spacing-Quarter) var(--spacing-Half);
-    border-left: 3px solid transparent;
-    color: white;
-    line-height: 22px;
-    cursor: pointer;
-
-    &:hover {
-      background-color: var(--grayMedium);
-    }
-  }
-
-  /* nothing to find behind it */
-  .audit-choice--empty {
-    opacity: 0.5;
-  }
-
-  input:checked + .audit-choice {
-    border-left-color: var(--blue);
-    background-color: var(--grayLight);
-  }
-
-  input:focus-visible + .audit-choice {
-    outline: 2px solid var(--blue);
-    outline-offset: -2px;
-  }
-}
-
-.audit-empty {
-  padding: var(--spacing-Full) 0;
-}
-
-.neos.neos-module .audit-pages {
-  margin: 0;
-  list-style: none;
-
-  > li {
-    margin: 0 0 2px;
-  }
-}
-
-/* indented like the document tree of the editor */
-.audit-page {
-  padding-left: calc(var(--depth) * var(--indent, 24px));
-}
-
-.audit-page--context {
-  color: var(--textSubtleLight);
-
-  > .audit-page__title {
-    padding: var(--spacing-Half) var(--spacing-Full);
-  }
-}
-
-.audit-page__head {
-  display: flex;
-  align-items: center;
-  gap: var(--spacing-Half);
-  background-color: var(--grayMedium);
-}
-
-.neos.neos-module .audit-toggle {
-  display: flex;
-  flex: 1;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-Half) var(--spacing-Full);
-  min-width: 0;
-  padding: var(--spacing-Half) var(--spacing-Full);
-  border: 0;
-  background: none;
-  color: white;
-  font: inherit;
-  line-height: 20px;
-  text-align: left;
-}
-
-.neos.neos-module button.audit-toggle {
-  cursor: pointer;
-
-  &:hover {
-    background-color: var(--grayLight);
-  }
-
-  &:focus-visible {
-    outline: 2px solid var(--blue);
-    outline-offset: -2px;
-  }
-
-  > .fas {
-    transition: transform var(--transition-Fast);
-  }
-
-  &[aria-expanded="true"] > .fas {
-    transform: rotate(180deg);
-  }
-}
-
-.neos.neos-module .audit-toggle > .fas {
-  width: 14px;
-}
-
-.audit-page__title,
-.audit-counts {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: var(--spacing-Half);
-  overflow-wrap: anywhere;
-}
-
-.audit-page__title {
-  flex: 1;
-}
-
-.audit-counts {
-  column-gap: var(--spacing-Full);
-  font-size: 12px;
-}
-
-.audit-status {
-  --status-color: var(--orange);
-
-  color: var(--status-color);
-}
-
-.audit-status--missingMetaDescription,
-.audit-status--missingAlternativeText {
-  --status-color: var(--warning);
-}
-
-.audit-status--none {
-  --status-color: var(--green);
-}
-
-.audit-details {
-  padding: 2px 0 var(--spacing-Full) var(--spacing-Full);
-
-  /* until htmx has loaded them, or the list would move twice */
-  &:empty {
-    padding: 0;
-  }
-}
+/* What Kiltau.ModuleUi does not cover */
 
 .audit-facts {
   display: flex;
@@ -228,32 +19,9 @@
   }
 }
 
+/* three columns of the same width, whatever is in them */
 .neos.neos-module .audit-findings {
-  width: 100%;
   table-layout: fixed;
-  border-spacing: 0;
-
-  th,
-  td {
-    position: static;
-    padding: var(--spacing-Half);
-    border: 0;
-    border-bottom: 1px solid var(--grayLight);
-    background: none;
-    line-height: 20px;
-    text-align: left;
-    vertical-align: top;
-    white-space: normal;
-    overflow-wrap: anywhere;
-  }
-
-  th {
-    font-weight: normal;
-  }
-
-  td:last-child {
-    width: 160px;
-  }
 
   th > .fas {
     width: 16px;
@@ -261,32 +29,23 @@
     color: var(--textSubtleLight);
   }
 
-  .audit-subtle {
+  .ui-subtle {
     margin-left: var(--spacing-Half);
     font-size: 12px;
   }
 
-  .audit-findings__action {
-    text-align: right;
+  td:last-child {
+    width: 160px;
   }
 
-  /* as high as a line of text, so the rows stay compact */
-  td .neos-button {
-    height: 24px;
-    margin: -2px 0;
-    padding: 0 var(--spacing-Half);
-    font-size: 12px;
-    line-height: 24px;
-    white-space: nowrap;
+  .ui-message {
+    margin: 0;
   }
+}
 
-  td button.neos-button > .fas {
-    margin-right: var(--spacing-Quarter);
-  }
-
-  .audit-findings__action a {
-    margin-right: var(--spacing-Quarter);
-    color: white;
+@container (max-width: 679px) {
+  .neos.neos-module .audit-findings td:last-child {
+    width: auto;
   }
 }
 
@@ -296,96 +55,5 @@
 }
 
 .neos.neos-module .audit-settings {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--spacing-Half) var(--spacing-Full);
-  margin: var(--spacing-Full) 0 0;
-
-  label {
-    margin: 0;
-    color: var(--textSubtleLight);
-    font-size: 12px;
-    line-height: 20px;
-  }
-
-  label > span {
-    display: block;
-  }
-
-  select,
-  input {
-    width: 220px;
-    max-width: 100%;
-    margin: 0;
-  }
-}
-
-.audit-result {
-  margin: var(--spacing-Half) 0;
-  color: var(--warning);
-}
-
-.audit-result--reviewed,
-.audit-result--ignored {
-  color: var(--green);
-}
-
-@media (max-width: 767px) {
-  .audit-layout {
-    display: block;
-  }
-
-  .neos.neos-module .audit-sidebar-toggle {
-    display: inline-block;
-    margin-bottom: var(--spacing-Full);
-  }
-
-  .audit-sidebar {
-    display: none;
-    position: static;
-  }
-
-  .audit-sidebar--open {
-    display: block;
-  }
-
-  .audit-page {
-    --indent: 12px;
-  }
-
-  /* the counts get a line below the title, the chevron stays beside them */
-  .audit-page__title {
-    flex-basis: 100%;
-  }
-
-  .audit-details {
-    padding-left: 0;
-  }
-
-  /* the cells of a finding are stacked */
-  .neos.neos-module .audit-findings {
-    display: block;
-
-    tbody,
-    tr,
-    th,
-    td {
-      display: block;
-    }
-
-    tr {
-      border-bottom: 1px solid var(--grayLight);
-    }
-
-    th,
-    td {
-      border-bottom: 0;
-      padding-block: var(--spacing-Quarter);
-    }
-
-    td:last-child {
-      width: auto;
-    }
-  }
+  margin-top: var(--spacing-Full);
 }

@@ -17,105 +17,65 @@ prototype(Kiltau.ContentAudit:Component.Filter) < prototype(Neos.Fusion:Componen
   /// array<string,string> labels by user id
   owners = ${{}}
 
-  @private {
-    i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
-    indexUri = Neos.Fusion:ActionUri {
-      action = 'index'
-      format = 'html'
-    }
-  }
+  @private.i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
 
-  // the finding filter reloads itself after a review or after ignoring something
+  // the counts change after a review or after ignoring something, the opened page stays as it is
   renderer = afx`
-    <form
-      class="audit-filter"
-      action={private.indexUri}
-      method="get"
-      aria-label={private.i18n.id('filter.label').translate()}
-      hx-get={private.indexUri}
-      hx-trigger="change, submit"
-      hx-target="#audit-results"
-      hx-select="#audit-results"
-      hx-swap="outerHTML"
-      hx-push-url="true"
-    >
-      <div
-        id="audit-finding-filter"
-        hx-get={private.indexUri}
-        hx-trigger="contentAudited from:body"
-        hx-include="closest form"
-        hx-target="this"
-        hx-select="#audit-finding-filter"
-        hx-swap="outerHTML"
-        hx-push-url="false"
-      >
-        <fieldset class="audit-facet">
-          <legend>{private.i18n.id('filter.finding').translate()}</legend>
-          <ul>
-            <Kiltau.ContentAudit:Component.Options
-              name="moduleArguments[finding]"
-              optionValue=""
-              label={private.i18n.id('filter.finding.open').translate()}
-              count={props.openCount}
-              isChecked={!props.finding}
-            />
-            <Neos.Fusion:Loop items={props.findings} itemName="option">
-              <Kiltau.ContentAudit:Component.Options
-                name="moduleArguments[finding]"
-                optionValue={option.finding}
-                label={private.i18n.id('finding.' + option.finding).translate()}
-                count={option.count}
-                isChecked={option.finding == props.finding}
-              />
-            </Neos.Fusion:Loop>
-            <Kiltau.ContentAudit:Component.Options
-              name="moduleArguments[finding]"
-              optionValue="all"
-              label={private.i18n.id('filter.finding.all').translate()}
-              count={props.pageCount}
-              isChecked={props.finding == 'all'}
-            />
-          </ul>
-        </fieldset>
-      </div>
-      <fieldset @if={Array.length(props.languages) > 1} class="audit-facet">
-        <legend>{private.i18n.id('filter.language').translate()}</legend>
-        <ul>
-          <Kiltau.ContentAudit:Component.Options
+    <Kiltau.ModuleUi:Component.Filter isFiltered={props.finding || props.dimension || props.owner ? true : false} refreshOn="contentAudited">
+      <Kiltau.ModuleUi:Component.Facet legend={private.i18n.id('filter.finding').translate()}>
+        <Kiltau.ModuleUi:Component.Choice
+          name="moduleArguments[finding]"
+          label={private.i18n.id('filter.finding.open').translate()}
+          count={props.openCount}
+          isChecked={!props.finding}
+        />
+        <Neos.Fusion:Loop items={props.findings} itemName="option">
+          <Kiltau.ModuleUi:Component.Choice
+            name="moduleArguments[finding]"
+            optionValue={option.finding}
+            label={private.i18n.id('finding.' + option.finding).translate()}
+            count={option.count}
+            isChecked={option.finding == props.finding}
+          />
+        </Neos.Fusion:Loop>
+        <Kiltau.ModuleUi:Component.Choice
+          name="moduleArguments[finding]"
+          optionValue="all"
+          label={private.i18n.id('filter.finding.all').translate()}
+          count={props.pageCount}
+          isChecked={props.finding == 'all'}
+        />
+      </Kiltau.ModuleUi:Component.Facet>
+      <Kiltau.ModuleUi:Component.Facet @if={Array.length(props.languages) > 1} legend={private.i18n.id('filter.language').translate()}>
+        <Kiltau.ModuleUi:Component.Choice
+          name="moduleArguments[dimension]"
+          label={private.i18n.id('filter.language.all').translate()}
+          isChecked={!props.dimension}
+        />
+        <Neos.Fusion:Loop items={props.languages} itemKey="hash" itemName="language">
+          <Kiltau.ModuleUi:Component.Choice
             name="moduleArguments[dimension]"
-            optionValue=""
-            label={private.i18n.id('filter.language.all').translate()}
-            isChecked={!props.dimension}
+            optionValue={hash}
+            label={language}
+            isChecked={hash == props.dimension}
           />
-          <Neos.Fusion:Loop items={props.languages} itemKey="hash" itemName="language">
-            <Kiltau.ContentAudit:Component.Options
-              name="moduleArguments[dimension]"
-              optionValue={hash}
-              label={language}
-              isChecked={hash == props.dimension}
-            />
-          </Neos.Fusion:Loop>
-        </ul>
-      </fieldset>
-      <fieldset class="audit-facet">
-        <legend>{private.i18n.id('filter.owner').translate()}</legend>
-        <ul>
-          <Kiltau.ContentAudit:Component.Options
+        </Neos.Fusion:Loop>
+      </Kiltau.ModuleUi:Component.Facet>
+      <Kiltau.ModuleUi:Component.Facet legend={private.i18n.id('filter.owner').translate()}>
+        <Kiltau.ModuleUi:Component.Choice
+          name="moduleArguments[owner]"
+          label={private.i18n.id('filter.owner.all').translate()}
+          isChecked={!props.owner}
+        />
+        <Neos.Fusion:Loop items={props.owners} itemKey="userId" itemName="name">
+          <Kiltau.ModuleUi:Component.Choice
             name="moduleArguments[owner]"
-            optionValue=""
-            label={private.i18n.id('filter.owner.all').translate()}
-            isChecked={!props.owner}
+            optionValue={userId}
+            label={name}
+            isChecked={userId == props.owner}
           />
-          <Neos.Fusion:Loop items={props.owners} itemKey="userId" itemName="name">
-            <Kiltau.ContentAudit:Component.Options
-              name="moduleArguments[owner]"
-              optionValue={userId}
-              label={name}
-              isChecked={userId == props.owner}
-            />
-          </Neos.Fusion:Loop>
-        </ul>
-      </fieldset>
-    </form>
+        </Neos.Fusion:Loop>
+      </Kiltau.ModuleUi:Component.Facet>
+    </Kiltau.ModuleUi:Component.Filter>
   `
 }

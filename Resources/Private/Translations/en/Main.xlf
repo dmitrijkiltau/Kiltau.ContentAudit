@@ -10,10 +10,6 @@
         <source>Lists pages due for a review and content without meta descriptions or alternative texts</source>
       </trans-unit>
 
-      <trans-unit id="filter.label" xml:space="preserve">
-        <source>Filter</source>
-      </trans-unit>
-
       <trans-unit id="filter.finding" xml:space="preserve">
         <source>Finding</source>
       </trans-unit>
@@ -31,7 +27,7 @@
       </trans-unit>
 
       <trans-unit id="filter.language.all" xml:space="preserve">
-        <source>All</source>
+        <source>All languages</source>
       </trans-unit>
 
       <trans-unit id="filter.owner" xml:space="preserve">
@@ -80,14 +76,6 @@
 
       <trans-unit id="list.emptyFiltered" xml:space="preserve">
         <source>No pages match the filter.</source>
-      </trans-unit>
-
-      <trans-unit id="list.toggle" xml:space="preserve">
-        <source>Show or hide details</source>
-      </trans-unit>
-
-      <trans-unit id="page.open" xml:space="preserve">
-        <source>Open in editor</source>
       </trans-unit>
 
       <trans-unit id="issue.open" xml:space="preserve">

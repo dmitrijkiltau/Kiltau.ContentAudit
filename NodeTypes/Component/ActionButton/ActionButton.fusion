@@ -9,25 +9,25 @@ prototype(Kiltau.ContentAudit:Component.ActionButton) < prototype(Neos.Fusion:Co
   /// asked before, NULL to post without asking
   question = null
   arguments = null
+  isPrimary = false
+  isSmall = false
 
-  @private {
-    uri = Neos.Fusion:ActionUri {
-      action = ${props.action}
-      format = 'htmx'
-      arguments = ${props.arguments}
-    }
-    csrfHeaders = ${Json.stringify({'X-Flow-Csrftoken': Security.csrfToken()})}
+  @private.uri = Neos.Fusion:ActionUri {
+    action = ${props.action}
+    format = 'htmx'
+    arguments = ${props.arguments}
   }
 
   renderer = afx`
-    <Neos.Workspace.Ui:Component.Button
+    <Kiltau.ModuleUi:Component.Button
       label={props.label}
       icon={props.icon}
+      isPrimary={props.isPrimary}
+      isSmall={props.isSmall}
       attributes.title={props.title}
       attributes.hx-post={private.uri}
-      attributes.hx-headers={private.csrfHeaders}
       attributes.hx-confirm={props.question}
-      attributes.hx-target="closest .audit-details"
+      attributes.hx-target="closest .ui-details"
       attributes.hx-swap="innerHTML"
       attributes.hx-disabled-elt="this"
     />

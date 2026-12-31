@@ -12,11 +12,6 @@
         <target>Zeigt fällige Seiten sowie Inhalte ohne Meta-Beschreibung oder Alternativtext</target>
       </trans-unit>
 
-      <trans-unit id="filter.label" xml:space="preserve">
-        <source>Filter</source>
-        <target>Filter</target>
-      </trans-unit>
-
       <trans-unit id="filter.finding" xml:space="preserve">
         <source>Finding</source>
         <target>Befund</target>
@@ -38,8 +33,8 @@
       </trans-unit>
 
       <trans-unit id="filter.language.all" xml:space="preserve">
-        <source>All</source>
-        <target>Alle</target>
+        <source>All languages</source>
+        <target>Alle Sprachen</target>
       </trans-unit>
 
       <trans-unit id="filter.owner" xml:space="preserve">
@@ -100,16 +95,6 @@
       <trans-unit id="list.emptyFiltered" xml:space="preserve">
         <source>No pages match the filter.</source>
         <target>Keine Seite entspricht dem Filter.</target>
-      </trans-unit>
-
-      <trans-unit id="list.toggle" xml:space="preserve">
-        <source>Show or hide details</source>
-        <target>Details ein- oder ausblenden</target>
-      </trans-unit>
-
-      <trans-unit id="page.open" xml:space="preserve">
-        <source>Open in editor</source>
-        <target>Im Editor öffnen</target>
       </trans-unit>
 
       <trans-unit id="issue.open" xml:space="preserve">

@@ -35,10 +35,10 @@ prototype(Kiltau.ContentAudit:Component.Details) < prototype(Neos.Fusion:Compone
         </dd>
       </div>
     </dl>
-    <p @if={props.details.isReviewDue} class="audit-status audit-status--reviewDue">
-      {private.i18n.id('details.reviewDue').translate()}
+    <p @if={props.details.isReviewDue}>
+      <Kiltau.ModuleUi:Component.Message text={private.i18n.id('details.reviewDue').translate()} tone="warning"/>
     </p>
-    <table @if={Array.length(props.details.issues) > 0} class="audit-findings">
+    <table @if={Array.length(props.details.issues) > 0} class="ui-table audit-findings">
       <tbody>
         <Neos.Fusion:Loop items={props.details.issues} itemName="issue">
           <Kiltau.ContentAudit:Component.Finding issue={issue}/>
@@ -49,6 +49,7 @@ prototype(Kiltau.ContentAudit:Component.Details) < prototype(Neos.Fusion:Compone
       <Kiltau.ContentAudit:Component.ActionButton
         action="review"
         icon="check"
+        isPrimary={true}
         label={private.i18n.id('action.review').translate()}
         title={private.i18n.id('action.reviewTitle').translate()}
         arguments={props.details.reviewArguments}

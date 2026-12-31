@@ -10,8 +10,11 @@ prototype(Kiltau.ContentAudit:Component.Result) < prototype(Neos.Fusion:Componen
   @private.i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
 
   renderer = afx`
-    <p class={'audit-result audit-result--' + props.result} role="status">
-      {private.i18n.id('result.' + props.result).translate()}
+    <p>
+      <Kiltau.ModuleUi:Component.Message
+        text={private.i18n.id('result.' + props.result).translate()}
+        tone={props.result == 'reviewed' || props.result == 'ignored' ? 'success' : 'danger'}
+      />
     </p>
     <Kiltau.ContentAudit:Component.Details details={props.details}/>
     <Kiltau.ContentAudit:Component.Counts page={props.page} isOutOfBand={true}/>

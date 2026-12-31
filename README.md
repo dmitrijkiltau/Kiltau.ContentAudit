@@ -68,11 +68,10 @@ All editors (`Neos.Neos:AbstractEditor`) can open the module. To limit it, chang
 - Ignoring cannot be undone in the module.
 - There are no notifications: owners see due pages only in the module.
 - A large site is scanned in full on every request.
-- The module uses Fusion components that `neos/workspace-ui` marks as internal, so check it after Neos updates.
 
 ## Development
 
-Fusion is in `NodeTypes/`: one prototype per file in `Component/<Name>/`, controller views in `Actions/`.
+Fusion is in `NodeTypes/`: one prototype per file in `Component/<Name>/`, controller views in `Actions/`. The frame of the module, its filters, buttons and htmx come from `kiltau/module-ui`.
 
 The sources of the styles and scripts are in `Resources/Private/`. The built files in `Resources/Public/` are committed, so that installations need no asset build. After changing a source, run in the package directory and commit the result:
 

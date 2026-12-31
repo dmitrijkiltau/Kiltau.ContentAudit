@@ -2,40 +2,30 @@ Kiltau.ContentAudit.ContentAuditController.index = Neos.Fusion:Component {
   i18n = ${I18n.id('').source('Main').package('Kiltau.ContentAudit')}
 
   renderer = afx`
-    <Neos.Workspace.Ui:Component.HTMXConfig/>
-    <Neos.Workspace.Ui:Component.Indicator/>
-    <section id="audit-module-content" hx-indicator="#indicator">
-      <main class="neos-content neos-container-fluid">
-        <div class="audit-layout">
-          <button type="button" class="neos-button audit-sidebar-toggle" aria-expanded="false" aria-controls="audit-sidebar">
-            <Neos.Workspace.Ui:Component.Icon icon="filter"/>
-            {props.i18n.id('filter.label').translate()}
-          </button>
-          <aside id="audit-sidebar" class="audit-sidebar">
-            <Kiltau.ContentAudit:Component.Filter
-              finding={finding}
-              findings={findings}
-              openCount={openCount}
-              pageCount={pageCount}
-              dimension={dimension}
-              languages={languages}
-              owner={owner}
-              owners={owners}
-            />
-          </aside>
-          <div id="audit-results" class="audit-main">
-            <ul @if={Array.length(pages) > 0} class="audit-pages">
-              <Neos.Fusion:Loop items={pages} itemName="page">
-                <Kiltau.ContentAudit:Component.ContextPage @if={page.isContext} page={page}/>
-                <Kiltau.ContentAudit:Component.Page @if={!page.isContext} page={page}/>
-              </Neos.Fusion:Loop>
-            </ul>
-            <p @if={Array.length(pages) == 0} class="audit-empty" role="status">
-              {props.i18n.id(finding || dimension || owner ? 'list.emptyFiltered' : 'list.empty').translate()}
-            </p>
-          </div>
-        </div>
-      </main>
-    </section>
+    <Kiltau.ModuleUi:Component.Module>
+      <Kiltau.ContentAudit:Component.Filter
+        @path="sidebar"
+        finding={finding}
+        findings={findings}
+        openCount={openCount}
+        pageCount={pageCount}
+        dimension={dimension}
+        languages={languages}
+        owner={owner}
+        owners={owners}
+      />
+      <Kiltau.ModuleUi:Component.Results>
+        <ul @if={Array.length(pages) > 0} class="ui-rows">
+          <Neos.Fusion:Loop items={pages} itemName="page">
+            <Kiltau.ContentAudit:Component.ContextPage @if={page.isContext} page={page}/>
+            <Kiltau.ContentAudit:Component.Page @if={!page.isContext} page={page}/>
+          </Neos.Fusion:Loop>
+        </ul>
+        <Kiltau.ModuleUi:Component.Empty
+          @if={Array.length(pages) == 0}
+          text={props.i18n.id(finding || dimension || owner ? 'list.emptyFiltered' : 'list.empty').translate()}
+        />
+      </Kiltau.ModuleUi:Component.Results>
+    </Kiltau.ModuleUi:Component.Module>
   `
 }
