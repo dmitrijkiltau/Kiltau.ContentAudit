@@ -1,15 +1,22 @@
 # Kiltau.ContentAudit
 
-A Neos backend module, *Management → Content audit*, that lists pages due for a review and content without meta descriptions or alternative texts.
-
-The module only reads content. It checks the live workspace on each request, so there is no projection and no replay.
+A backend module for Neos CMS, *Management → Content audit*, that lists pages due for a review and content without meta descriptions or alternative texts, and links into the editor. It never changes content.
 
 ![The page tree with the finding filter on the left and one page opened, showing a due review, a missing meta description and a missing alternative text](Documentation/content-audit.png)
 
-## Setup
+## Requirements
+
+- Neos 9.2 or later (9.x), MySQL or MariaDB
+
+## Installation
+
+Run these in the root of your Neos installation:
 
 ```bash
+composer require kiltau/content-audit
+./flow flow:cache:flush
 ./flow doctrine:migrate
+./flow resource:publish
 ```
 
 ## Findings
@@ -27,13 +34,9 @@ Each check runs per page and language, on the online sites. Hidden and deleted c
 - An ignored alternative text is reported again once the image is replaced, not after cropping it. Ignoring also covers decorative images.
 - A language without its own variant of a page does not list it, even if a fallback shows it there.
 
-## Open in editor
-
-The button in a row opens the page. A finding on a content block has its own button, which also selects the block and scrolls to it. The Neos UI cannot do that by itself, so the package adds a small plugin ([Plugin.js](Resources/Private/Scripts/Plugin.js)). If the block is not in your workspace, only the page opens.
-
 ## Owner and review interval
 
-Both are set per page in the module and apply to all languages. They are stored in a table of the module, so setting them changes no content. An empty field takes the value of the nearest page above. The owner filter offers *My pages* and every other owner.
+Both are set per page in the module and apply to all languages. An empty field takes the value of the nearest page above.
 
 ## Configuration
 
@@ -71,14 +74,7 @@ All editors (`Neos.Neos:AbstractEditor`) can open the module. To limit it, chang
 
 ## Development
 
-Fusion is in `NodeTypes/`: one prototype per file in `Component/<Name>/`, controller views in `Actions/`. The frame of the module, its filters, buttons and htmx come from `kiltau/module-ui`.
-
-The sources of the styles and scripts are in `Resources/Private/`. The built files in `Resources/Public/` are committed, so that installations need no asset build. After changing a source, run in the package directory and commit the result:
-
-```bash
-npm install
-npm run build
-```
+The module is built on `kiltau/module-ui`. The built files in `Resources/Public/` are committed: after changing a source, run `npm install && npm run build` in the package directory.
 
 ## License
 
