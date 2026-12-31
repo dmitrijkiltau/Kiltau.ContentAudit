@@ -4,6 +4,8 @@ A Neos backend module, *Management → Content audit*, that lists pages due for 
 
 The module only reads content. It checks the live workspace on each request, so there is no projection and no replay.
 
+![The page tree with the finding filter on the left and one page opened, showing a due review, a missing meta description and a missing alternative text](Documentation/content-audit.png)
+
 ## Setup
 
 ```bash
